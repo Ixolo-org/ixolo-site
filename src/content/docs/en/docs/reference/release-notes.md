@@ -9,7 +9,7 @@ sidebar:
 
 :::note
 {{name}} has not had a release yet. These notes describe the `{{branch}}`
-branch as of November 2026 (up to [PR #504]({{repo}}/pull/504)) and will
+branch as of November 2026 (up to [PR #514]({{repo}}/pull/514)) and will
 become the notes of the first release.
 :::
 
@@ -56,6 +56,11 @@ by the automated tests.
   the installer, `/etc/motd` and `uname -v`, and has an `/etc/os-release`;
   `uname -s` and `uname -r` stay `Minix` and `3.4.0`
   ([#494]({{repo}}/pull/494)).
+- The live CD keeps its writable directories on tmpfs instead of ramdisks, so
+  it boots in less memory ([#507]({{repo}}/pull/507)). The single-user entries of the boot
+  menus boot single user ([#506]({{repo}}/pull/506)).
+- `hw.ncpu` reports the number of CPUs in the machine, not the most the
+  kernel supports ([#513]({{repo}}/pull/513)).
 
 ### Multiprocessor (SMP)
 
@@ -163,6 +168,13 @@ by the automated tests.
 - Atomic `dup2` and `dup3` ([#499]({{repo}}/pull/499)); atomic `pselect`,
   `pollts` and `paccept` ([#500]({{repo}}/pull/500)); `SEM_UNDO` for
   System V semaphores ([#501]({{repo}}/pull/501)).
+- Setting the clock moves absolute real-time waits and timers with it; timed
+  waits end with `EINTR` when a signal arrives and accept deadlines far in
+  the future ([#505]({{repo}}/pull/505)). Timed mutex and condition waits, mutexes and
+  conditions that are only zero-filled, and cancellation of process-shared
+  waits ([#510]({{repo}}/pull/510), [#512]({{repo}}/pull/512)).
+- Statically linked programs that use threads start up with correct
+  thread-local storage ([#511]({{repo}}/pull/511)).
 - Open POSIX Test Suite: {{posixPassed}} of {{posixTotal}} tests pass;
   pjdfstest: {{pjdfstestPassed}} of {{pjdfstestTotal}}. Details on the
   [POSIX page](/en/docs/reference/posix/).
@@ -201,6 +213,10 @@ by the automated tests.
   `ld.lld` ([#494]({{repo}}/pull/494)), and their dynamic programs use
   `/usr/libexec/ld.elf_so` as their interpreter, so they run on the target
   ([#498]({{repo}}/pull/498)).
+- `malloc` locks spin briefly, then yield the CPU, instead of spinning
+  ([#514]({{repo}}/pull/514)).
+- The kernel's stack traces (Shift+F9 on the console) cover processes that
+  entered it through `SYSCALL` ([#509]({{repo}}/pull/509)).
 
 ### Desktop (experimental)
 

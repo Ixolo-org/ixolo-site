@@ -75,7 +75,7 @@ For which server implements each call, see the
 
 The known-failure lists are the honest summary. Both are in the tree:
 [`qemutest-posix.xfail`]({{repo}}/blob/{{branch}}/releasetools/qemutest-posix.xfail)
-(67 entries, 11 of them marked flaky) and
+(49 entries, 11 of them marked flaky) and
 [`qemutest-pjdfstest.xfail`]({{repo}}/blob/{{branch}}/releasetools/qemutest-pjdfstest.xfail)
 (8 entries). By category:
 
@@ -89,18 +89,21 @@ The known-failure lists are the honest summary. Both are in the tree:
 
 **Open POSIX suite**
 
-- *Clock setting.* Six `clock_settime` tests fail, plus `clock/2-1` and
-  `clock_nanosleep/13-1`.
-- *Message queues and semaphores.* A few timed-send, timed-receive and unlink
-  edge cases (`mq_timedsend/5-*`, `mq_timedreceive/5-1`, `sem_unlink/4-1`...).
-- *Threads.* 27 tests in the `pthread_*` groups. Some do not compile,
-  some cannot set themselves up, some time out. Many are condition-variable
-  and timed-lock tests.
+- *Clocks.* `clock/2-1` fails. The `clock_settime` and `clock_nanosleep`
+  failures are fixed ([#505]({{repo}}/pull/505)).
+- *Message queues, semaphores and shared memory.* A few close, open and
+  unlink edge cases (`mq_close/2-1`, `sem_open/5-1`, `sem_unlink/3-1`,
+  `sem_unlink/4-1`, `shm_open/23-1`...).
+- *Threads.* 20 tests in the `pthread_*` groups. Some do not compile,
+  some cannot set themselves up, some time out. Several are
+  condition-variable tests where two threads signal each other in turn.
 - *Timing.* The AIO, `clock/1-1`, `sigwait/6-*` and `sched_setparam/27-1`
   entries are flaky: they depend on what finishes first. `munmap/1-1` and
   `pthread_create/14-1` are marked flaky too.
 - *Others.* `killpg/1-2` and three `sched_setparam/25-*` tests do not
-  compile; `timer_create/10-1` needs `_SC_CPUTIME`.
+  compile; `timer_create/10-1` needs `_SC_CPUTIME`; `nanosleep/2-1`,
+  `fork/18-1`, `fsync/7-1`, `mmap/11-4`, `sigaction/21-1` and
+  `sigpause/4-1` fail or cannot set themselves up.
 
 **Not measured by either suite**
 
