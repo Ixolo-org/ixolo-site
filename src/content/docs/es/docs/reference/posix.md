@@ -76,7 +76,7 @@ Para saber qué servidor implementa cada llamada, mira la
 Las listas de fallos conocidos son el resumen honesto. Las dos están en el
 árbol:
 [`qemutest-posix.xfail`]({{repo}}/blob/{{branch}}/releasetools/qemutest-posix.xfail)
-(67 entradas, 11 de ellas marcadas como inestables) y
+(49 entradas, 11 de ellas marcadas como inestables) y
 [`qemutest-pjdfstest.xfail`]({{repo}}/blob/{{branch}}/releasetools/qemutest-pjdfstest.xfail)
 (8 entradas). Por categorías:
 
@@ -91,20 +91,22 @@ Las listas de fallos conocidos son el resumen honesto. Las dos están en el
 
 **Open POSIX Test Suite**
 
-- *Cambio de hora.* Fallan seis pruebas de `clock_settime`, además de
-  `clock/2-1` y `clock_nanosleep/13-1`.
-- *Colas de mensajes y semáforos.* Algunos casos límite de envío y recepción
-  con plazo y de borrado (`mq_timedsend/5-*`, `mq_timedreceive/5-1`,
-  `sem_unlink/4-1`...).
-- *Hilos.* 27 pruebas de los grupos `pthread_*`. Unas no compilan, otras no
-  consiguen prepararse y otras agotan el tiempo. Muchas son de variables de
-  condición y de bloqueos con plazo.
+- *Relojes.* Falla `clock/2-1`. Los fallos de `clock_settime` y
+  `clock_nanosleep` están corregidos ([#505]({{repo}}/pull/505)).
+- *Colas de mensajes, semáforos y memoria compartida.* Algunos casos límite
+  de cierre, apertura y borrado (`mq_close/2-1`, `sem_open/5-1`,
+  `sem_unlink/3-1`, `sem_unlink/4-1`, `shm_open/23-1`...).
+- *Hilos.* 20 pruebas de los grupos `pthread_*`. Unas no compilan, otras no
+  consiguen prepararse y otras agotan el tiempo. Varias son de variables de
+  condición en las que dos hilos se avisan por turnos.
 - *Tiempos.* Las entradas de AIO, `clock/1-1`, `sigwait/6-*` y
   `sched_setparam/27-1` son inestables: dependen de qué termina antes.
   `munmap/1-1` y `pthread_create/14-1` también están marcadas como
   inestables.
 - *Otras.* `killpg/1-2` y tres pruebas `sched_setparam/25-*` no compilan;
-  `timer_create/10-1` necesita `_SC_CPUTIME`.
+  `timer_create/10-1` necesita `_SC_CPUTIME`; `nanosleep/2-1`,
+  `fork/18-1`, `fsync/7-1`, `mmap/11-4`, `sigaction/21-1` y
+  `sigpause/4-1` fallan o no consiguen prepararse.
 
 **Lo que no mide ninguna de las dos**
 

@@ -9,7 +9,7 @@ sidebar:
 
 :::note
 {{name}} aún no ha publicado ninguna versión. Estas notas describen la rama
-`{{branch}}` en noviembre de 2026 (hasta el [PR #504]({{repo}}/pull/504)) y
+`{{branch}}` en noviembre de 2026 (hasta el [PR #514]({{repo}}/pull/514)) y
 serán las notas de la primera versión.
 :::
 
@@ -57,6 +57,12 @@ no lo cubren las pruebas automáticas.
   inicial del núcleo, el instalador, `/etc/motd` y `uname -v`, y tiene un
   `/etc/os-release`; `uname -s` y `uname -r` siguen siendo `Minix` y `3.4.0`
   ([#494]({{repo}}/pull/494)).
+- El live CD guarda sus directorios escribibles en tmpfs en lugar de discos
+  RAM, así que arranca con menos memoria ([#507]({{repo}}/pull/507)). Las entradas de modo
+  monousuario de los menús de arranque arrancan en modo monousuario
+  ([#506]({{repo}}/pull/506)).
+- `hw.ncpu` indica cuántas CPU tiene la máquina, no el máximo que admite el
+  núcleo ([#513]({{repo}}/pull/513)).
 
 ### Multiprocesador (SMP)
 
@@ -176,6 +182,14 @@ no lo cubren las pruebas automáticas.
 - `dup2` y `dup3` atómicas ([#499]({{repo}}/pull/499)); `pselect`, `pollts`
   y `paccept` atómicas ([#500]({{repo}}/pull/500)); `SEM_UNDO` para los
   semáforos de System V ([#501]({{repo}}/pull/501)).
+- Cambiar la hora desplaza con ella las esperas y los temporizadores
+  absolutos de tiempo real; las esperas con plazo terminan con `EINTR` cuando
+  llega una señal y aceptan plazos muy lejanos ([#505]({{repo}}/pull/505)). Esperas con plazo
+  en mutex y variables de condición, mutex y variables de condición que solo
+  están rellenos de ceros, y cancelación de esperas compartidas entre
+  procesos ([#510]({{repo}}/pull/510), [#512]({{repo}}/pull/512)).
+- Los programas enlazados estáticamente que usan hilos arrancan con el
+  almacenamiento local de hilo correcto ([#511]({{repo}}/pull/511)).
 - Open POSIX Test Suite: pasan {{posixPassed}} de {{posixTotal}} pruebas;
   pjdfstest: {{pjdfstestPassed}} de {{pjdfstestTotal}}. Detalles en la
   [página de POSIX](/es/docs/reference/posix/).
@@ -215,6 +229,10 @@ no lo cubren las pruebas automáticas.
   enlazan con `ld.lld` ([#494]({{repo}}/pull/494)), y sus programas
   dinámicos usan `/usr/libexec/ld.elf_so` como intérprete, así que se
   ejecutan en el sistema destino ([#498]({{repo}}/pull/498)).
+- Los cerrojos de `malloc` giran un momento y luego ceden la CPU, en lugar de
+  girar sin parar ([#514]({{repo}}/pull/514)).
+- Las trazas de pila del núcleo (Mayús+F9 en la consola) cubren los procesos
+  que entraron en él con `SYSCALL` ([#509]({{repo}}/pull/509)).
 
 ### Escritorio (experimental)
 
